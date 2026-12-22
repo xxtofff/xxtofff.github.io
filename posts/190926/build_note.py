@@ -10,7 +10,11 @@ subprocess.run([sys.executable, "-m", "nbconvert", "--to", "html", "--template",
 generated_file = notebook.with_suffix(".html")
 html = generated_file.read_text(encoding="utf-8")
 
-html = html.replace("<title>linear_regression_from_scratch</title>", "<title>Linear Regression from Scratch - Adam Mendoza</title>", 1)
+html = html.replace(
+    "<title>linear_regression_from_scratch</title>",
+    '<title>Linear Regression from Scratch - Adam Mendoza</title><link rel="icon" type="image/png" href="/assets/images/favicon.png">',
+    1,
+)
 
 html = html.replace("""MathJax.Hub.Config({
                 TeX: {
@@ -103,10 +107,14 @@ body.jp-Notebook {
   font-weight: 700 !important;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+
 .theme-toggle {
-  position: absolute;
-  right: 68px;
-  top: 50%;
+  position: relative;
   width: 22px;
   height: 22px;
   padding: 0;
@@ -114,8 +122,7 @@ body.jp-Notebook {
   border-radius: 50%;
   background: #d0d0d0;
   cursor: pointer;
-  transform: translateY(-50%);
-  z-index: 1100;
+  flex: 0 0 22px;
 }
 
 .theme-toggle::after {
@@ -557,10 +564,15 @@ body.night-mode .theme-toggle::before {
 
 @media screen and (max-width: 960px) {
 
+  .nav-actions {
+    display: contents;
+  }
+
   .theme-toggle {
-  right: 20px;
-  top: 18px;
-  transform: none;
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    transform: none;
   }
 
   .nav-inner {
@@ -698,12 +710,14 @@ header_html = """
   <div class="nav-inner">
     <a class="nav-name" href="/">Adam Mendoza</a>
 
-    <div class="nav-links">
-      <a href="/about/">About</a>
-      <a href="/notes/">Notes</a>
-    </div>
+    <div class="nav-actions">
+      <div class="nav-links">
+        <a href="/about/">About</a>
+        <a href="/notes/">Notes</a>
+      </div>
 
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle night mode"></button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle night mode"></button>
+    </div>
   </div>
 </nav>
 

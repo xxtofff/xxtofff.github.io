@@ -12,7 +12,7 @@ html = generated_file.read_text(encoding="utf-8")
 
 html = html.replace(
     "<title>linear_regression_from_scratch</title>",
-    '<title>Linear Regression from Scratch - Adam Mendoza</title><link rel="icon" type="image/png" href="/assets/images/favicon.png">',
+    '<title>Linear Regression from Scratch - Adam Mendoza</title><meta property="og:title" content="Linear Regression from Scratch"><link rel="icon" type="image/png" href="/assets/images/favicon.png">',
     1,
 )
 
@@ -538,6 +538,115 @@ body.night-mode .theme-toggle::before {
   font-size: 30px;
   line-height: 1;
   transform: translate(-50%, -50%);
+}
+
+/* =========================
+   Desktop scale
+   ========================= */
+
+@media screen and (min-width: 961px) {
+  body.jp-Notebook {
+    padding-top: 57.6px !important;
+  }
+
+  .site-nav {
+    height: 57.6px;
+  }
+
+  .nav-name {
+    font-size: 21.6px !important;
+  }
+
+  .nav-links {
+    gap: 37.8px;
+  }
+
+  .nav-links a {
+    font-size: 16.2px !important;
+  }
+
+  .nav-actions {
+    gap: 57.6px;
+  }
+
+  .theme-toggle {
+    width: 19.8px;
+    height: 19.8px;
+    flex-basis: 19.8px;
+  }
+
+  .theme-toggle::after {
+    top: -2.7px;
+    left: 4.5px;
+    width: 19.8px;
+    height: 19.8px;
+  }
+
+  .toc-toggle {
+    top: 12.6px;
+    left: 21.6px;
+    width: 32.4px;
+    height: 32.4px;
+  }
+
+  .toc-toggle span {
+    left: 4.5px;
+    top: 14.4px;
+    width: 23.4px;
+    height: 2.7px;
+    border-radius: 1.8px;
+    transform-origin: 11.7px 1.35px;
+  }
+
+  .toc-toggle span:nth-child(1) {
+    transform: translateY(-7.2px);
+  }
+
+  .toc-toggle span:nth-child(3) {
+    transform: translateY(7.2px);
+  }
+
+  .note-layout {
+    padding-top: 31.5px;
+    padding-bottom: 54px;
+    grid-template-columns: 207px minmax(0, 1fr);
+    column-gap: 27px;
+  }
+
+  .note-toc {
+    top: 80.1px;
+    width: 207px;
+    max-height: calc(100vh - 103.5px);
+  }
+
+  .note-toc-title {
+    margin-bottom: 12.6px;
+    font-size: 15.3px !important;
+  }
+
+  .note-toc li.toc-h3 {
+    padding-left: 12.6px;
+  }
+
+  .note-toc a {
+    padding: 3.6px 0;
+    font-size: 12.6px !important;
+  }
+
+  .jp-RenderedHTMLCommon {
+    font-size: 16.2px !important;
+  }
+
+  .jp-RenderedHTMLCommon h1,
+  .jp-RenderedHTMLCommon h2,
+  .jp-RenderedHTMLCommon h3,
+  .jp-RenderedHTMLCommon h4 {
+    scroll-margin-top: 81px !important;
+  }
+
+  body.night-mode .theme-toggle::before {
+    font-size: 27px;
+  }
 }
 
 /* =========================
